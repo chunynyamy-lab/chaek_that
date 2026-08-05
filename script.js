@@ -93,6 +93,7 @@
   var answers = new Array(questions.length).fill(null);
   var currentIndex = 0;
   var nickname = "";
+  var currentResultType = null;
 
   var heroScreen = document.getElementById("hero");
   var quizScreen = document.getElementById("quiz");
@@ -113,6 +114,7 @@
   var resultDesc = document.getElementById("result-desc");
   var resultFeatureText = document.getElementById("result-feature-text");
   var resultPercent = document.getElementById("result-percent");
+  var ctaBtn = document.getElementById("cta-btn");
   var shareBtn = document.getElementById("share-btn");
   var retryBtn = document.getElementById("retry-btn");
   var toast = document.getElementById("toast");
@@ -160,6 +162,10 @@
   function selectAnswer(optIndex) {
     answers[currentIndex] = optIndex;
 
+    if (typeof gtag === "function") {
+      gtag("event", "question_answered", { q_num: currentIndex + 1, choice: optIndex + 1 });
+    }
+
     if (currentIndex < questions.length - 1) {
       transitionToQuestion(function () {
         currentIndex += 1;
@@ -205,12 +211,17 @@
   function showResult() {
     var type = computeResultType();
     var data = results[type];
+    currentResultType = type;
 
     resultEyebrow.textContent = nickname ? nickname + "님의 독서 성향은" : "당신의 독서 성향은";
     resultTitle.textContent = data.title;
     resultDesc.textContent = data.desc;
     resultFeatureText.textContent = data.feature;
     resultPercent.textContent = "참여자의 " + data.percent + "%가 이 유형";
+
+    if (typeof gtag === "function") {
+      gtag("event", "quiz_result", { result_type: type });
+    }
 
     showScreen(resultScreen);
   }
@@ -232,6 +243,10 @@
 
   function shareResult() {
     var url = window.location.href;
+
+    if (typeof gtag === "function") {
+      gtag("event", "share_click");
+    }
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
@@ -258,8 +273,19 @@
 
   startBtn.addEventListener("click", function () {
     nickname = nicknameInput.value.trim();
+
+    if (typeof gtag === "function") {
+      gtag("event", "test_start");
+    }
+
     renderQuestion();
     showScreen(quizScreen);
+  });
+
+  ctaBtn.addEventListener("click", function () {
+    if (typeof gtag === "function") {
+      gtag("event", "signup_click", { result_type: currentResultType });
+    }
   });
 
   backBtn.addEventListener("click", goBack);
