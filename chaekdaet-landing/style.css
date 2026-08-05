@@ -58,34 +58,22 @@ body {
 }
 
 .logo--lg {
-  width: 220px;
+  width: 240px;
   margin: 0 auto 32px;
 }
 
 .logo--sm {
-  width: 132px;
+  width: 150px;
   margin: 0 auto 28px;
 }
 
-.logo-svg {
+.logo-img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-}
-
-.logo-badge {
-  fill: var(--color-bg-deep);
-}
-
-.logo-text {
-  font-family: "Jua", sans-serif;
-  font-size: 54px;
-  fill: #FFFFFF;
-  stroke: var(--color-ink);
-  stroke-width: 7px;
-  stroke-linejoin: round;
-  paint-order: stroke fill;
+  border: 3px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-hard-sm);
 }
 
 /* ---------- 히어로 ---------- */
