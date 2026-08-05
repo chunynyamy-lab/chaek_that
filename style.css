@@ -71,9 +71,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border: 3px solid var(--color-line);
-  border-radius: 18px;
-  box-shadow: var(--shadow-hard-sm);
 }
 
 /* ---------- 히어로 ---------- */
