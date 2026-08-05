@@ -363,7 +363,48 @@ body {
 .result-percent {
   font-size: 0.9rem;
   color: var(--color-ink-soft);
-  margin: 0 0 32px;
+  margin: 0 0 20px;
+}
+
+.service-intro {
+  background: var(--color-card);
+  border: 3px solid var(--color-line);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.service-intro-title {
+  font-family: "Jua", sans-serif;
+  font-size: 1rem;
+  color: var(--color-ink);
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.service-intro-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-intro-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.service-intro-emoji {
+  flex-shrink: 0;
+  font-size: 1.1rem;
 }
 
 .result-actions {
