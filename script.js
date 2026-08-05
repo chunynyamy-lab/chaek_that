@@ -212,6 +212,10 @@
     resultFeatureText.textContent = data.feature;
     resultPercent.textContent = "참여자의 " + data.percent + "%가 이 유형";
 
+    if (typeof gtag === "function") {
+      gtag("event", "quiz_result", { result_type: type });
+    }
+
     showScreen(resultScreen);
   }
 
