@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책댓 | 말 안 해도 되는 독서모임</title>
+<meta name="description" content="내향인을 위한 전자책 교환독서, 책댓. 30초 심리테스트로 내 독서 성향을 알아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- 1. 히어로 -->
+  <section id="hero" class="screen is-active">
+    <div class="hero-inner">
+      <div class="logo logo--lg">
+        <img src="assets/logo.jpg" alt="책댓" class="logo-img">
+      </div>
+      <h1 class="hero-headline">말 안 해도 되는<br>독서모임</h1>
+      <p class="hero-sub">내향인을 위한 전자책 교환독서, 책댓</p>
+      <div class="nickname-field">
+        <label for="nickname-input" class="nickname-label">닉네임 (선택)</label>
+        <input type="text" id="nickname-input" class="nickname-input" placeholder="예: 밤부엉이" maxlength="12" autocomplete="off">
+      </div>
+      <button type="button" id="start-quiz-btn" class="btn btn-primary">내 독서 성향 알아보기 (30초)</button>
+    </div>
+  </section>
+
+  <!-- 2. 심리테스트 -->
+  <section id="quiz" class="screen">
+    <div class="quiz-inner">
+      <div class="logo logo--sm">
+        <img src="assets/logo.jpg" alt="책댓" class="logo-img">
+      </div>
+      <div class="quiz-top">
+        <button type="button" id="back-btn" class="btn-back" aria-label="이전 문항">←</button>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-count" id="progress-count">1 / 8</span>
+      </div>
+
+      <div class="question-wrap" id="question-wrap">
+        <p class="question-text" id="question-text"></p>
+        <div class="options" id="options"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section id="result" class="screen">
+    <div class="result-inner" id="result-wrap">
+      <div class="logo logo--sm">
+        <img src="assets/logo.jpg" alt="책댓" class="logo-img">
+      </div>
+      <p class="result-eyebrow" id="result-eyebrow">당신의 독서 성향은</p>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-desc" id="result-desc"></p>
+
+      <div class="result-feature">
+        <p class="result-feature-label">책댓 기능</p>
+        <p class="result-feature-text" id="result-feature-text"></p>
+      </div>
+
+      <p class="result-percent" id="result-percent"></p>
+
+      <div class="result-actions">
+        <a href="#" id="cta-btn" class="btn btn-primary">출시 알림 받기 (첫 모임 무료 초대)</a>
+        <button type="button" id="share-btn" class="btn btn-secondary">결과 공유하기</button>
+        <button type="button" id="retry-btn" class="btn btn-text">다시 하기</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">링크가 복사되었습니다</div>
+
+<script src="script.js"></script>
+</body>
+</html>
