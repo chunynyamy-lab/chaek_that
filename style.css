@@ -312,6 +312,64 @@ body {
   transition: opacity 0.3s ease;
 }
 
+.compare-row {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+
+.compare-row.is-visible {
+  display: flex;
+}
+
+.compare-card {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-card);
+  border: 3px solid var(--color-line);
+  border-radius: 16px;
+  padding: 14px 8px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.compare-card-label {
+  font-family: "Chiron GoRound TC", sans-serif;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+  margin: 0 0 6px;
+}
+
+.compare-card-title {
+  font-family: "Chiron GoRound TC", sans-serif;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.compare-heart {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.compare-heart-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.compare-percent {
+  font-family: "Chiron GoRound TC", sans-serif;
+  font-size: 0.85rem;
+  color: var(--color-pink-deep);
+  white-space: nowrap;
+}
+
 .result-eyebrow {
   font-family: "Chiron GoRound TC", sans-serif;
   font-size: 0.9rem;
