@@ -87,6 +87,7 @@
   var currentIndex = 0;
   var nickname = "";
   var currentResultType = null;
+  var isSharedView = false;
 
   var heroScreen = document.getElementById("hero");
   var quizScreen = document.getElementById("quiz");
@@ -217,6 +218,7 @@
 
     resultEyebrow.textContent = nickname ? nickname + "님의 독서 성향은" : "당신의 독서 성향은";
     retryBtn.textContent = "다시 하기";
+    isSharedView = false;
 
     if (typeof gtag === "function") {
       gtag("event", "quiz_result", { result_type: type });
@@ -230,6 +232,7 @@
 
     resultEyebrow.textContent = "친구가 공유한 독서 성향은";
     retryBtn.textContent = "나도 해보기";
+    isSharedView = true;
 
     showScreen(resultScreen);
   }
@@ -298,7 +301,13 @@
 
   backBtn.addEventListener("click", goBack);
   shareBtn.addEventListener("click", shareResult);
-  retryBtn.addEventListener("click", resetQuiz);
+  retryBtn.addEventListener("click", function () {
+    if (isSharedView) {
+      showScreen(heroScreen);
+    } else {
+      resetQuiz();
+    }
+  });
 
   var sharedType = new URLSearchParams(window.location.search).get("result");
   if (sharedType && results[sharedType]) {
