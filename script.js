@@ -88,6 +88,7 @@
   var nickname = "";
   var currentResultType = null;
   var isSharedView = false;
+  var friendType = null;
 
   var heroScreen = document.getElementById("hero");
   var quizScreen = document.getElementById("quiz");
@@ -112,6 +113,11 @@
   var shareBtn = document.getElementById("share-btn");
   var retryBtn = document.getElementById("retry-btn");
   var toast = document.getElementById("toast");
+
+  var compareRow = document.getElementById("compare-row");
+  var compareMyTitle = document.getElementById("compare-my-title");
+  var compareFriendTitle = document.getElementById("compare-friend-title");
+  var comparePercent = document.getElementById("compare-percent");
 
   function showScreen(screen) {
     [heroScreen, quizScreen, resultScreen].forEach(function (s) {
@@ -220,6 +226,15 @@
     retryBtn.textContent = "다시 하기";
     isSharedView = false;
 
+    if (friendType && results[friendType]) {
+      compareMyTitle.textContent = results[type].title;
+      compareFriendTitle.textContent = results[friendType].title;
+      comparePercent.textContent = (Math.floor(Math.random() * 5) + 95) + "% 케미";
+      compareRow.classList.add("is-visible");
+    } else {
+      compareRow.classList.remove("is-visible");
+    }
+
     if (typeof gtag === "function") {
       gtag("event", "quiz_result", { result_type: type });
     }
@@ -233,6 +248,8 @@
     resultEyebrow.textContent = "친구가 공유한 독서 성향은";
     retryBtn.textContent = "나도 해보기";
     isSharedView = true;
+    friendType = type;
+    compareRow.classList.remove("is-visible");
 
     showScreen(resultScreen);
   }
