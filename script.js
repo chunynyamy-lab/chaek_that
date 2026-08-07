@@ -201,20 +201,35 @@
     return bestType;
   }
 
-  function showResult() {
-    var type = computeResultType();
+  function renderResultContent(type) {
     var data = results[type];
     currentResultType = type;
 
-    resultEyebrow.textContent = nickname ? nickname + "님의 독서 성향은" : "당신의 독서 성향은";
     resultTitle.textContent = data.title;
     resultDesc.textContent = data.desc;
     resultFeatureText.textContent = data.feature;
     resultPercent.textContent = "참여자의 " + data.percent + "%가 이 유형";
+  }
+
+  function showResult() {
+    var type = computeResultType();
+    renderResultContent(type);
+
+    resultEyebrow.textContent = nickname ? nickname + "님의 독서 성향은" : "당신의 독서 성향은";
+    retryBtn.textContent = "다시 하기";
 
     if (typeof gtag === "function") {
       gtag("event", "quiz_result", { result_type: type });
     }
+
+    showScreen(resultScreen);
+  }
+
+  function showSharedResult(type) {
+    renderResultContent(type);
+
+    resultEyebrow.textContent = "친구가 공유한 독서 성향은";
+    retryBtn.textContent = "나도 해보기";
 
     showScreen(resultScreen);
   }
@@ -235,7 +250,7 @@
   }
 
   function shareResult() {
-    var url = window.location.href;
+    var url = window.location.origin + window.location.pathname + "?result=" + currentResultType;
 
     if (typeof gtag === "function") {
       gtag("event", "share_click");
@@ -284,4 +299,9 @@
   backBtn.addEventListener("click", goBack);
   shareBtn.addEventListener("click", shareResult);
   retryBtn.addEventListener("click", resetQuiz);
+
+  var sharedType = new URLSearchParams(window.location.search).get("result");
+  if (sharedType && results[sharedType]) {
+    showSharedResult(sharedType);
+  }
 })();
