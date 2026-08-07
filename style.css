@@ -67,6 +67,11 @@ body {
   margin: 0 auto 28px;
 }
 
+.logo--md {
+  width: 200px;
+  margin: 0 auto 28px;
+}
+
 .logo-img {
   display: block;
   width: 100%;
