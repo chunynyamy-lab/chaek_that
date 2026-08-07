@@ -26,7 +26,7 @@ html, body {
 body {
   background: var(--color-bg);
   color: var(--color-ink);
-  font-family: "Gaegu", sans-serif;
+  font-family: "Nanum Gothic", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -82,7 +82,7 @@ body {
 }
 
 .hero-headline {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 2.1rem;
   font-weight: 400;
   line-height: 1.45;
@@ -103,7 +103,7 @@ body {
 
 .nickname-label {
   display: block;
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 0.85rem;
   color: var(--color-ink-soft);
   margin-bottom: 8px;
@@ -116,7 +116,7 @@ body {
   border-radius: 999px;
   background: var(--color-card);
   color: var(--color-ink);
-  font-family: "Gaegu", sans-serif;
+  font-family: "Nanum Gothic", sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
   box-shadow: var(--shadow-hard-sm);
@@ -139,7 +139,7 @@ body {
   text-align: center;
   border: 3px solid var(--color-line);
   border-radius: 999px;
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 1.05rem;
   font-weight: 400;
   cursor: pointer;
@@ -180,7 +180,7 @@ body {
   border-color: transparent;
   padding: 12px 24px;
   margin-top: 4px;
-  font-family: "Gaegu", sans-serif;
+  font-family: "Nanum Gothic", sans-serif;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -240,7 +240,7 @@ body {
 
 .progress-count {
   flex-shrink: 0;
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 0.85rem;
   color: var(--color-ink-soft);
   min-width: 40px;
@@ -259,7 +259,7 @@ body {
 }
 
 .question-text {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.55;
@@ -278,7 +278,7 @@ body {
   border: 3px solid var(--color-line);
   border-radius: 18px;
   padding: 18px 20px;
-  font-family: "Gaegu", sans-serif;
+  font-family: "Nanum Gothic", sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-ink);
@@ -308,7 +308,7 @@ body {
 }
 
 .result-eyebrow {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 0.9rem;
   color: var(--color-ink-soft);
   margin: 0 0 8px;
@@ -316,7 +316,7 @@ body {
 }
 
 .result-title {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 1.9rem;
   font-weight: 400;
   margin: 0 0 20px;
@@ -341,7 +341,7 @@ body {
 }
 
 .result-feature-label {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 0.8rem;
   color: var(--color-ink);
   background: var(--color-yellow);
@@ -376,7 +376,7 @@ body {
 }
 
 .service-intro-title {
-  font-family: "Jua", sans-serif;
+  font-family: "Chiron GoRound TC", sans-serif;
   font-size: 1rem;
   color: var(--color-ink);
   margin: 0 0 14px;
@@ -419,7 +419,7 @@ body {
   transform: translate(-50%, 16px);
   background: var(--color-ink);
   color: #FFFFFF;
-  font-family: "Gaegu", sans-serif;
+  font-family: "Nanum Gothic", sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 12px 22px;
